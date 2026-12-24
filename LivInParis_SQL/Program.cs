@@ -2,29 +2,22 @@
 using livinparisrendu2csharp.Models;
 using System;
 using System.Data;
-using System.Data.SqlClient;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Reflection.Metadata;
-using System.Transactions;
-using System.Text.Json;
-using System.Data.Common;
-using System.Reflection.PortableExecutable;
 
 namespace livinparis
 {
     internal class Program
     {
+        // Le mot de passe MySQL se met dans la variable d'environnement LIVINPARIS_MDP
+        static readonly string ChaineConnexion = "SERVER=localhost;PORT=3306;DATABASE=livinparis9;UID=root;PASSWORD="
+                                                 + Environment.GetEnvironmentVariable("LIVINPARIS_MDP");
+
         static void Main(string[] args)
         {
             #region Connexion
             MySqlConnection maConnexion = null;
             try
             {
-                string connexionString = "SERVER=localhost;PORT=3306;" +
-                                         "DATABASE=livinParis3;" +
-                                         "UID=root;PASSWORD=" + Environment.GetEnvironmentVariable("LIVINPARIS_MDP");
-
-                maConnexion = new MySqlConnection(connexionString);
+                maConnexion = new MySqlConnection(ChaineConnexion);
                 maConnexion.Open();
                 Console.WriteLine("Connexion réussie !");
             }
@@ -1462,11 +1455,9 @@ namespace livinparis
         }
         static void Rechercherplat(string nomplat)
         {
-            string connectionString = "SERVER=localhost;PORT=3306;DATABASE=livinParis9;UID=root;PASSWORD=" + Environment.GetEnvironmentVariable("LIVINPARIS_MDP");
-
             try
             {
-                using (MySqlConnection maConnexion = new MySqlConnection(connectionString))
+                using (MySqlConnection maConnexion = new MySqlConnection(ChaineConnexion))
                 {
                     maConnexion.Open(); // Ouvrir la connexion avant exécution de la requête
 
@@ -1497,7 +1488,7 @@ namespace livinparis
                                 Console.WriteLine($"Note du cuisinier : {noteCuisinier}");
                                 Console.WriteLine($"Disponibilité : {disponibilite}");
                                 Console.WriteLine($"Date de péremption : {(datePeremption != DateTime.MinValue ? datePeremption.ToString("yyyy-MM-dd") : "Non spécifiée")}");
-                                Thread.Sleep(400000);
+                                Thread.Sleep(4000);
                                 Console.WriteLine("Vous allez être déconnecté(e) dans quelques secondes");
                                 Thread.Sleep(2500);
                             }

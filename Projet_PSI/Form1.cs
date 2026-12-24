@@ -42,8 +42,6 @@ namespace Projet_PSI
             }
 
             PosNoeuds = new Dictionary<int, Point>();
-
-            PosNoeuds = new Dictionary<int, Point>();
             double minLongitude = graphe.Noeuds.Min(n => n.Longitude);
             double maxLongitude = graphe.Noeuds.Max(n => n.Longitude);
             double minLatitude = graphe.Noeuds.Min(n => n.Latitude);
